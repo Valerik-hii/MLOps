@@ -1,17 +1,4 @@
 ﻿import csv
-<<<<<<< HEAD
-
-#Читай входной файл
-with open('dvc_homework/raw_data.csv', 'r') as f:
-    reader = csv.DictReader(f)
-    total = sum(float(row['mass']) for row in reader)
-
-#Результат сохраняй вот сюда
-with open('metrics.txt', 'w') as f:
-    f.write(f"Total mass: {total}\n")
-    
-print(f"Pipeline finished! Total mass: {total}")
-=======
 from pathlib import Path
 
 DATA_PATH = Path("dvc_homework/raw_data.csv")
@@ -47,4 +34,3 @@ def run_pipeline():
 
 if __name__ == "__main__":
     run_pipeline()
->>>>>>> c5ca4b3 (refactor: разделил process.py на тестируемые функции)

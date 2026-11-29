@@ -1,4 +1,1 @@
 /raw_data.csv
-Add-Content -Path .gitignore -Value "mlflow.db"
-Add-Content -Path .gitignore -Value "mlruns/"
-Add-Content -Path .gitignore -Value "model.pkl"

@@ -1,0 +1,44 @@
+﻿# Репозиторий домашних заданий по курсу MLOps
+
+Репозиторий домашних заданий по курсу MLOps (ИТМО, 2026).
+
+## Структура
+
+- **ДЗ 1**: Инициализация проекта (uv, ruff, ty) — `src/chemistry_hw1/`
+- **ДЗ 2**: Git-ветки и Pull Requests — история коммитов (ветки удалены)
+- **ДЗ 3**: DVC (версионирование данных) — `dvc_homework/`, `dvc.yaml`
+- **ДЗ 4**: Тестирование (pytest) — `tests/`, `process.py`
+- **ДЗ 5**: MLflow (трекинг экспериментов) — `train.py`, `data/ml_dataset.csv`
+
+## Как запустить
+
+### DVC пайплайн
+
+~~~bash
+uv run dvc repro
+~~~
+
+### Тесты
+
+~~~bash
+uv run pytest -v
+~~~
+
+### MLflow эксперимент
+
+~~~bash
+# Запустить сервер MLflow (в отдельном терминале)
+uv run python -m mlflow server --port 5000
+
+# Запустить тренировку
+uv run python train.py --test-size 0.2 --random-state 42
+~~~
+
+## Стек
+
+- Python 3.12
+- uv (менеджер пакетов)
+- DVC (версионирование данных)
+- MLflow (трекинг экспериментов)
+- pytest (тестирование)
+- scikit-learn (ML модели)

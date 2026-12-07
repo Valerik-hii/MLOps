@@ -1,0 +1,30 @@
+﻿Mon Dec  7 17:05:28 2026    homework6/profile_stats
+
+         7867267 function calls (7758386 primitive calls) in 6.753 seconds
+
+   Ordered by: cumulative time
+   List reduced from 14058 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   4362/1    0.133    0.000    6.765    6.765 {built-in method builtins.exec}
+        1    0.000    0.000    6.765    6.765 train.py:1(<module>)
+ 4223/345    0.020    0.000    5.393    0.016 <frozen importlib._bootstrap>:1349(_find_and_load)
+ 3638/337    0.013    0.000    5.384    0.016 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+ 7513/362    0.022    0.000    5.281    0.015 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+  3045/25    0.008    0.000    5.173    0.207 <frozen importlib._bootstrap>:911(_load_unlocked)
+  2765/25    0.006    0.000    5.172    0.207 <frozen importlib._bootstrap_external>:993(exec_module)
+ 1318/355    0.002    0.000    4.080    0.011 {built-in method builtins.__import__}
+3765/1337    0.004    0.000    3.061    0.002 <frozen importlib._bootstrap>:1390(_handle_fromlist)
+        1    0.000    0.000    2.818    2.818 C:\Users\Z\Desktop\MLOps\chemistry_hw1\.venv\Lib\site-packages\mlflow\sklearn\__init__.py:393(log_model)
+     10/7    0.000    0.000    2.721    0.389 C:\Users\Z\Desktop\MLOps\chemistry_hw1\.venv\Lib\site-packages\mlflow\telemetry\track.py:23(wrapper)
+        1    0.000    0.000    2.624    2.624 C:\Users\Z\Desktop\MLOps\chemistry_hw1\.venv\Lib\site-packages\mlflow\models\model.py:1062(log)
+        1    0.000    0.000    2.419    2.419 C:\Users\Z\Desktop\MLOps\chemistry_hw1\.venv\Lib\site-packages\mlflow\__init__.py:1(<module>)
+        1    0.000    0.000    2.411    2.411 C:\Users\Z\Desktop\MLOps\chemistry_hw1\.venv\Lib\site-packages\mlflow\sklearn\__init__.py:184(save_model)
+   645/89    0.001    0.000    2.376    0.027 C:\Users\Z\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\importlib\__init__.py:73(import_module)
+   648/89    0.000    0.000    2.224    0.025 <frozen importlib._bootstrap>:1375(_gcd_import)
+     3414    0.022    0.000    1.817    0.001 <frozen importlib._bootstrap>:1240(_find_spec)
+        1    0.000    0.000    1.479    1.479 C:\Users\Z\Desktop\MLOps\chemistry_hw1\.venv\Lib\site-packages\mlflow\artifacts\__init__.py:1(<module>)
+     2765    0.020    0.000    1.384    0.001 <frozen importlib._bootstrap_external>:1066(get_code)
+        1    0.000    0.000    1.242    1.242 C:\Users\Z\Desktop\MLOps\chemistry_hw1\.venv\Lib\site-packages\sklearn\__init__.py:1(<module>)
+
+

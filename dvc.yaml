@@ -1,7 +1,20 @@
 ﻿stages:
   process_data:
-    cmd: python process.py
+    cmd: uv run python process.py
     deps:
       - dvc_homework/raw_data.csv
+      - process.py
     outs:
       - metrics.txt
+
+  train:
+    cmd: uv run python train.py
+    deps:
+      - data/ml_dataset.csv
+      - train.py
+    params:
+      - test_size
+      - random_state
+    metrics:
+      - metrics.json:
+          cache: false

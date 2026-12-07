@@ -1,14 +1,38 @@
 schema: '2.0'
 stages:
   process_data:
-    cmd: python process.py
+    cmd: uv run python process.py
     deps:
     - path: dvc_homework/raw_data.csv
       hash: md5
       md5: 0de4cffe8008d7f2796b14edc5483b6c
       size: 53
+    - path: process.py
+      hash: md5
+      md5: f4ec40c761eafe16f1db818632be3740
+      size: 1167
     outs:
     - path: metrics.txt
       hash: md5
       md5: 9db40c3bf17cb58b63b01b72f6b85c08
       size: 20
+  train:
+    cmd: uv run python train.py
+    deps:
+    - path: data/ml_dataset.csv
+      hash: md5
+      md5: c67a174e0d84ff9f58906b991424c9b2
+      size: 191
+    - path: train.py
+      hash: md5
+      md5: 9f9163482dc1122b78a12050d3f923f6
+      size: 2415
+    params:
+      params.yaml:
+        random_state: 42
+        test_size: 0.3
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: a3a88a5fda5fd370e112f27741c363f3
+      size: 62

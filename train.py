@@ -1,63 +1,64 @@
 # -*- coding: utf-8 -*-
 """ML-эксперимент: линейная регрессия массы элемента по атомному номеру.
-Все запуски логируются в MLflow."""
+Параметры читаются из params.yaml (DVC может их переопределять).
+Метрики сохраняются в metrics.json для отслеживания DVC."""
 
 import argparse
-import joblib
+import json
 import mlflow
 import pandas as pd
+import yaml
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 
-# 1. Парсим аргументы командной строки
+# 1. Читаем параметры из params.yaml
+with open("params.yaml", "r") as f:
+    params = yaml.safe_load(f)
+
+# 2. Парсим аргументы командной строки (DVC передаёт их через -S)
 parser = argparse.ArgumentParser(description="Тренировка линейной регрессии")
-parser.add_argument("--test-size", type=float, default=0.2, help="Доля тестовой выборки")
-parser.add_argument("--random-state", type=int, default=42, help="Сид для воспроизводимости")
+parser.add_argument("--test-size", type=float, default=params["test_size"])
+parser.add_argument("--random-state", type=int, default=params["random_state"])
 args = parser.parse_args()
 
-# 2. Указываем, где работает сервер MLflow
-mlflow.set_tracking_uri("http://127.0.0.1:5000")
+TEST_SIZE = args.test_size
+RANDOM_STATE = args.random_state
 
-# 3. Создаём эксперимент (если его нет — создастся автоматически)
+# 3. Подключаемся к MLflow
+mlflow.set_tracking_uri("http://127.0.0.1:5000")
 mlflow.set_experiment("chemistry-mass-regression")
 
-# 4. Открываем ран (контекстный менеджер: при выходе ран закрывается)
+# 4. Тренировка
 with mlflow.start_run():
-    # Читаем данные
     df = pd.read_csv("data/ml_dataset.csv")
-
-    # Признак X = атомный номер, цель y = масса
     X = df[["atomic_number"]]
     y = df["mass"]
 
-    # Делим на train/test
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=args.test_size, random_state=args.random_state
+        X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE
     )
 
-    # Логируем параметры (вход настройки)
-    mlflow.log_param("test_size", args.test_size)
-    mlflow.log_param("random_state", args.random_state)
+    mlflow.log_param("test_size", TEST_SIZE)
+    mlflow.log_param("random_state", RANDOM_STATE)
     mlflow.log_param("n_samples", len(df))
 
-    # Тренируем модель
     model = LinearRegression()
     model.fit(X_train, y_train)
 
-    # Предсказываем и считаем метрики
     predictions = model.predict(X_test)
-    r2 = r2_score(y_test, predictions)
-    mse = mean_squared_error(y_test, predictions)
+    r2 = float(r2_score(y_test, predictions))
+    mse = float(mean_squared_error(y_test, predictions))
 
-    # Логируем метрики (результат обучения)
     mlflow.log_metric("r2", r2)
     mlflow.log_metric("mse", mse)
 
-    # Сохраняем модель и отправляем её в MLflow как артефакт
-    joblib.dump(model, "model.pkl")
-    mlflow.log_artifact("model.pkl")
+    mlflow.sklearn.log_model(model, "model")
+
+    # 5. Сохраняем метрики в JSON для DVC
+    metrics = {"r2": r2, "mse": mse}
+    with open("metrics.json", "w") as f:
+        json.dump(metrics, f, indent=2)
 
     print(f"R2: {r2:.4f}, MSE: {mse:.4f}")
-    print(f"Наклон: {model.coef_[0]:.3f}, Пересечение: {model.intercept_:.3f}")
-    print(f"Запущено с test_size={args.test_size}, random_state={args.random_state}")
+    print(f"Параметры: test_size={TEST_SIZE}, random_state={RANDOM_STATE}")

@@ -56,3 +56,4 @@ chemistry_hw1/
 ├── pyproject.toml           # uv конфиг
 ├── README.md                # описание проекта
 └── .gitignore               # игноры
+

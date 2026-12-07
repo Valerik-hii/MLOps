@@ -42,3 +42,17 @@ uv run python train.py --test-size 0.2 --random-state 42
 - MLflow (трекинг экспериментов)
 - pytest (тестирование)
 - scikit-learn (ML модели)
+
+Структура репозитория
+chemistry_hw1/
+├── src/chemistry_hw1/
+│   └── main.py              # ДЗ1
+├── dvc_homework/            # ДЗ3 (DVC данные)
+├── tests/                   # ДЗ4 (тесты)
+├── data/                    # ДЗ5 (MLflow данные)
+├── process.py               # ДЗ3/4 (DVC пайплайн)
+├── train.py                 # ДЗ5 (MLflow тренировка)
+├── dvc.yaml, dvc.lock       # DVC конфиг
+├── pyproject.toml           # uv конфиг
+├── README.md                # описание проекта
+└── .gitignore               # игноры

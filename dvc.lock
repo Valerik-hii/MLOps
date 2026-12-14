@@ -36,3 +36,23 @@ stages:
       hash: md5
       md5: a3a88a5fda5fd370e112f27741c363f3
       size: 62
+  export:
+    cmd: uv run python export_onnx.py
+    deps:
+    - path: data/ml_dataset.csv
+      hash: md5
+      md5: c67a174e0d84ff9f58906b991424c9b2
+      size: 191
+    - path: export_onnx.py
+      hash: md5
+      md5: 03719335afa4c149e38b2159b9d01d91
+      size: 2740
+    outs:
+    - path: data/model.onnx
+      hash: md5
+      md5: fec9f093eb472f8c0574faff79ae92ce
+      size: 264
+    - path: parity_report.json
+      hash: md5
+      md5: 12f4c26a384e6da896142fc96e6de00c
+      size: 237

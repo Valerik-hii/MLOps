@@ -1,0 +1,8 @@
+{
+  "model_name": "chemistry-mass-regression",
+  "alias": "champion",
+  "max_absolute_difference": 1.4493496138356932e-05,
+  "mean_absolute_difference": 4.304552008793649e-06,
+  "tolerance": 0.0001,
+  "parity_check_passed": true
+}

@@ -18,3 +18,14 @@
     metrics:
       - metrics.json:
           cache: false
+  export:
+    cmd: uv run python export_onnx.py
+    deps:
+      - export_onnx.py
+      - data/ml_dataset.csv
+    metrics:
+      - parity_report.json:
+          cache: false
+    outs:
+      - data/model.onnx:
+          cache: false  

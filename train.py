@@ -71,3 +71,8 @@ with mlflow.start_run():
     # Регистрируем модель (создастся Version 1)
     model_details = mlflow.register_model(model_uri, model_name)
     print(f"Модель успешно зарегистрирована в реестре: {model_name}, Version: {model_details.version}")
+
+    # Алиас champion: сервис будет грузить модель по имени, а не по номеру
+    client = mlflow.MlflowClient()
+    client.set_registered_model_alias(model_name, "champion", model_details.version)
+    print(f"Алиас champion назначен версии {model_details.version}")

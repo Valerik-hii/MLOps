@@ -62,3 +62,12 @@ with mlflow.start_run():
 
     print(f"R2: {r2:.4f}, MSE: {mse:.4f}")
     print(f"Параметры: test_size={TEST_SIZE}, random_state={RANDOM_STATE}")
+    
+    # 6. Регистрация модели в MLflow Model Registry
+    run_id = mlflow.active_run().info.run_id
+    model_uri = f"runs:/{run_id}/model"
+    model_name = "chemistry-mass-regression"
+    
+    # Регистрируем модель (создастся Version 1)
+    model_details = mlflow.register_model(model_uri, model_name)
+    print(f"Модель успешно зарегистрирована в реестре: {model_name}, Version: {model_details.version}")

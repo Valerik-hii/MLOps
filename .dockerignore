@@ -1,0 +1,11 @@
+   .venv/
+   __pycache__/
+   *.pyc
+   .git/
+   .dvc/
+   mlartifacts/
+   mlruns/
+   mlflow.db
+   homework*/
+   docs/
+   .vscode/

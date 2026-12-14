@@ -567,9 +567,10 @@ wheels = [
 [[package]]
 name = "chemistry-hw1"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "dvc" },
+    { name = "fastapi" },
     { name = "mlflow" },
     { name = "onnxruntime" },
     { name = "pyyaml" },
@@ -577,6 +578,7 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "skl2onnx" },
     { name = "ty" },
+    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -587,6 +589,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "dvc", specifier = ">=3.67.1" },
+    { name = "fastapi", specifier = ">=0.165.0" },
     { name = "mlflow", specifier = ">=3.18.0" },
     { name = "onnxruntime", specifier = ">=1.32.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },
@@ -594,6 +597,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "skl2onnx", specifier = ">=1.21.0" },
     { name = "ty", specifier = ">=0.0.89" },
+    { name = "uvicorn", specifier = ">=0.55.0" },
 ]
 
 [package.metadata.requires-dev]

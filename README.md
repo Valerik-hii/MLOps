@@ -9,6 +9,8 @@
 - **ДЗ 3**: DVC (версионирование данных) — `dvc_homework/`, `dvc.yaml`
 - **ДЗ 4**: Тестирование (pytest) — `tests/`, `process.py`
 - **ДЗ 5**: MLflow (трекинг экспериментов) — `train.py`, `data/ml_dataset.csv`
+- **ДЗ 6**: DVC Experiments и профилирование — `homework6/`
+- **ДЗ 7**: Model Registry, ONNX и Parity Check — `homework7/`, `export_onnx.py`
 
 ## Как запустить
 
@@ -46,14 +48,19 @@ uv run python train.py --test-size 0.2 --random-state 42
 Структура репозитория
 chemistry_hw1/
 ├── src/chemistry_hw1/
-│   └── main.py              # ДЗ1
-├── dvc_homework/            # ДЗ3 (DVC данные)
-├── tests/                   # ДЗ4 (тесты)
-├── data/                    # ДЗ5 (MLflow данные)
-├── process.py               # ДЗ3/4 (DVC пайплайн)
-├── train.py                 # ДЗ5 (MLflow тренировка)
-├── dvc.yaml, dvc.lock       # DVC конфиг
-├── pyproject.toml           # uv конфиг
-├── README.md                # описание проекта
-└── .gitignore               # игноры
-
+│   └── main.py            # ДЗ1
+├── dvc_homework/          # ДЗ3 (DVC данные)
+├── homework6/             # ДЗ6 (профилирование, отчёт)
+├── homework7/             # ДЗ7 (ONNX + parity check, отчёт)
+├── tests/                 # ДЗ4 (тесты)
+├── data/                  # ДЗ5 (MLflow данные)
+├── process.py             # ДЗ3/4 (DVC пайплайн)
+├── train.py               # ДЗ5 (MLflow тренировка + регистрация модели)
+├── export_onnx.py         # ДЗ7 (экспорт в ONNX + parity check)
+├── dvc.yaml, dvc.lock     # DVC конфиг
+├── params.yaml            # параметры пайплайна
+├── metrics.json           # метрики тренировки
+├── parity_report.json     # отчёт проверки паритета (ДЗ7)
+├── pyproject.toml         # uv конфиг
+├── README.md              # описание проекта
+└── .gitignore             # игноры

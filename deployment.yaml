@@ -23,6 +23,12 @@ spec:
         envFrom:
         - configMapRef:
             name: serve-config
+        env:
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: serve-secret
+              key: API_KEY
         resources:
           requests:
             memory: "256Mi"

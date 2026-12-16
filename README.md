@@ -14,6 +14,7 @@
 - **ДЗ 8**: Docker — два образа (train + serve), модель через том — `homework8/`, `docker/`, `serve.py`
 - **ДЗ 9**: Docker Compose — оркестрация MLflow и сервиса инференса — `homework9/`, `docker-compose yml`, `docker/Dockerfile.mlflow`
 - **ДЗ 10**: Kubernetes — развертывание сервиса инференса через Kind — `homework10/`, `namespace.yaml`, `deployment.yaml`, `service.yaml`
+- **ДЗ 11**: Kubernetes Config — ConfigMap, Secret, Service — `homework11/`, `configmap.yaml`, `secret.yaml`, `service.yaml`
 
 ## Как запустить
 
@@ -70,6 +71,10 @@ chemistry_hw1/
 ├── deployment.yaml        # ДЗ10 (Deployment с 3 репликами)
 ├── service.yaml           # ДЗ10 (NodePort Service)
 ├── docker-compose.yml     # ДЗ9 (оркестрация сервисов)
+├── configmap.yaml         # ДЗ11 (конфигурация сервиса)
+├── secret.yaml            # ДЗ11 (секреты)
+├── service.yaml           # ДЗ11 (NodePort Service)
+├── homework11/            # ДЗ11 (отчёт)
 ├── dvc.yaml, dvc.lock     # DVC конфиг
 ├── params.yaml            # параметры пайплайна
 ├── metrics.json           # метрики тренировки

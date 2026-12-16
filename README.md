@@ -13,6 +13,7 @@
 - **ДЗ 7**: Model Registry, ONNX и Parity Check — `homework7/`, `export_onnx.py`
 - **ДЗ 8**: Docker — два образа (train + serve), модель через том — `homework8/`, `docker/`, `serve.py`
 - **ДЗ 9**: Docker Compose — оркестрация MLflow и сервиса инференса — `homework9/`, `docker-compose yml`, `docker/Dockerfile.mlflow`
+- **ДЗ 10**: Kubernetes — развертывание сервиса инференса через Kind — `homework10/`, `namespace.yaml`, `deployment.yaml`, `service.yaml`
 
 ## Как запустить
 
@@ -55,16 +56,20 @@ chemistry_hw1/
 ├── homework6/             # ДЗ6 (профилирование, отчёт)
 ├── homework7/             # ДЗ7 (ONNX + parity check, отчёт)
 ├── homework8/             # ДЗ8 (Docker, отчёт)
-├── docker/                # ДЗ8 (Dockerfile.train, Dockerfile.serve)
+├── homework9/             # ДЗ9 (Docker Compose, отчёт)
+├── homework10/            # ДЗ10 (Kubernetes, отчёт)
+├── docker/                # ДЗ8-10 (Dockerfile.train, Dockerfile.serve, Dockerfile.mlflow, Dockerfile.serve-k8s)
 ├── tests/                 # ДЗ4 (тесты)
 ├── data/                  # ДЗ5 (MLflow данные)
 ├── process.py             # ДЗ3/4 (DVC пайплайн)
 ├── train.py               # ДЗ5 (MLflow тренировка + регистрация)
 ├── export_onnx.py         # ДЗ7 (экспорт в ONNX + parity check)
 ├── serve.py               # ДЗ8 (FastAPI сервис инференса)
+├── namespace.yaml         # ДЗ10 (namespace mlops)
+├── configmap.yaml         # ДЗ10 (конфигурация сервиса)
+├── deployment.yaml        # ДЗ10 (Deployment с 3 репликами)
+├── service.yaml           # ДЗ10 (NodePort Service)
 ├── docker-compose.yml     # ДЗ9 (оркестрация сервисов)
-├── docker/Dockerfile.mlflow # ДЗ9 (образ MLflow)
-├── homework9/             # ДЗ9 (отчёт)
 ├── dvc.yaml, dvc.lock     # DVC конфиг
 ├── params.yaml            # параметры пайплайна
 ├── metrics.json           # метрики тренировки

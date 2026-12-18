@@ -13,4 +13,9 @@ mlflow.db
 model.pkl
 mlartifacts/
 mlruns/git
+
 data/model.onnx
+
+# Airflow
+logs/
+airflow_logs.txt

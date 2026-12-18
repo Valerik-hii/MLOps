@@ -34,5 +34,5 @@ def predict(data: Features):
         input_array = np.array(data.features, dtype=np.float32)
         result = session.run(None, {input_name: input_array})[0]
         return {"predictions": result.tolist()}
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=str(e))

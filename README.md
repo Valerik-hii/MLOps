@@ -17,6 +17,7 @@
 - **ДЗ 11**: Kubernetes Config — ConfigMap, Secret, Service — `homework11/`, `configmap.yaml`, `secret.yaml`, `service.yaml`
 - **ДЗ 12**: Helm — шаблонизатор для Kubernetes — `homework12/`, `mlops-chart/`
 - **ДЗ 13**: CI/CD — автоматические проверки кода через GitHub Actions — `homework13/`, `.github/workflows/ci.yml`
+- **ДЗ 14**: Airflow — оркестрация ML пайплайна — `homework14/`, `dags/`
 
 ## Как запустить
 
@@ -83,8 +84,10 @@ chemistry_hw1/
 │   ├── values-prod.yaml
 │   └── templates/
 ├── homework12/            # ДЗ12 (отчёт)
-├── .github/workflows/   # ДЗ13 (GitHub Actions CI)
-├── homework13/          # ДЗ13 (отчёт)
+├── .github/workflows/     # ДЗ13 (GitHub Actions CI)
+├── homework13/            # ДЗ13 (отчёт)
+├── dags/                  # ДЗ14 (Airflow DAG)
+├── homework14/            # ДЗ14 (отчёт)
 ├── dvc.yaml, dvc.lock     # DVC конфиг
 ├── params.yaml            # параметры пайплайна
 ├── metrics.json           # метрики тренировки

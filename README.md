@@ -15,6 +15,8 @@
 - **ДЗ 9**: Docker Compose — оркестрация MLflow и сервиса инференса — `homework9/`, `docker-compose yml`, `docker/Dockerfile.mlflow`
 - **ДЗ 10**: Kubernetes — развертывание сервиса инференса через Kind — `homework10/`, `namespace.yaml`, `deployment.yaml`, `service.yaml`
 - **ДЗ 11**: Kubernetes Config — ConfigMap, Secret, Service — `homework11/`, `configmap.yaml`, `secret.yaml`, `service.yaml`
+- **ДЗ 12**: Helm — шаблонизатор для Kubernetes — `homework12/`, `mlops-chart/`
+- **ДЗ 13**: CI/CD — автоматические проверки кода через GitHub Actions — `homework13/`, `.github/workflows/ci.yml`
 
 ## Как запустить
 
@@ -75,6 +77,14 @@ chemistry_hw1/
 ├── secret.yaml            # ДЗ11 (секреты)
 ├── service.yaml           # ДЗ11 (NodePort Service)
 ├── homework11/            # ДЗ11 (отчёт)
+├── mlops-chart/           # ДЗ12 (Helm chart)
+│   ├── Chart.yaml
+│   ├── values.yaml
+│   ├── values-prod.yaml
+│   └── templates/
+├── homework12/            # ДЗ12 (отчёт)
+├── .github/workflows/   # ДЗ13 (GitHub Actions CI)
+├── homework13/          # ДЗ13 (отчёт)
 ├── dvc.yaml, dvc.lock     # DVC конфиг
 ├── params.yaml            # параметры пайплайна
 ├── metrics.json           # метрики тренировки

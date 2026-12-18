@@ -1,10 +1,10 @@
-# -*- coding: utf-8 -*-
 """ML-эксперимент: линейная регрессия массы элемента по атомному номеру.
 Параметры читаются из params.yaml (DVC может их переопределять).
 Метрики сохраняются в metrics.json для отслеживания DVC."""
 
 import argparse
 import json
+
 import mlflow
 import pandas as pd
 import yaml
@@ -62,15 +62,17 @@ with mlflow.start_run():
 
     print(f"R2: {r2:.4f}, MSE: {mse:.4f}")
     print(f"Параметры: test_size={TEST_SIZE}, random_state={RANDOM_STATE}")
-    
+
     # 6. Регистрация модели в MLflow Model Registry
     run_id = mlflow.active_run().info.run_id
     model_uri = f"runs:/{run_id}/model"
     model_name = "chemistry-mass-regression"
-    
+
     # Регистрируем модель (создастся Version 1)
     model_details = mlflow.register_model(model_uri, model_name)
-    print(f"Модель успешно зарегистрирована в реестре: {model_name}, Version: {model_details.version}")
+    print(
+        f"Модель успешно зарегистрирована в реестре: {model_name}, Version: {model_details.version}"
+    )
 
     # Алиас champion: сервис будет грузить модель по имени, а не по номеру
     client = mlflow.MlflowClient()

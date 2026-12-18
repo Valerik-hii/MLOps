@@ -1,12 +1,11 @@
-# -*- coding: utf-8 -*-
 """Юнит-тесты для функций обработки данных из process.py."""
 
 import pytest
 
 from process import calculate_total_mass, load_data, write_metrics
 
+# Тесты для load_data
 
-#Тесты для load_data
 
 def test_load_data_returns_list_of_dicts(tmp_path):
     """load_data должен читать CSV и возвращать список словарей."""
@@ -34,7 +33,8 @@ def test_load_data_empty_file(tmp_path):
     assert rows == []
 
 
-#Тесты для calculate_total_mass
+# Тесты для calculate_total_mass
+
 
 def test_calculate_total_mass_sums_values():
     """Функция должна корректно суммировать значения колонки mass."""
@@ -56,7 +56,8 @@ def test_calculate_total_mass_empty_list():
     assert calculate_total_mass([]) == 0
 
 
-#Тесты для write_metrics
+# Тесты для write_metrics
+
 
 def test_write_metrics_creates_file_with_content(tmp_path):
     """Функция должна создать файл с правильной строкой."""

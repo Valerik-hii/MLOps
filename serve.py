@@ -1,4 +1,5 @@
 import os
+
 import numpy as np
 import onnxruntime as ort
 from fastapi import FastAPI, HTTPException
@@ -16,12 +17,15 @@ if not os.path.exists(MODEL_PATH):
 session = ort.InferenceSession(MODEL_PATH, providers=["CPUExecutionProvider"])
 input_name = session.get_inputs()[0].name
 
+
 class Features(BaseModel):
     features: list[list[float]]
+
 
 @app.get("/health")
 def health():
     return {"status": "ok", "model": MODEL_PATH}
+
 
 @app.post("/predict")
 def predict(data: Features):

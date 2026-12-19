@@ -18,6 +18,7 @@
 - **ДЗ 12**: Helm — шаблонизатор для Kubernetes — `homework12/`, `mlops-chart/`
 - **ДЗ 13**: CI/CD — автоматические проверки кода через GitHub Actions — `homework13/`, `.github/workflows/ci.yml`
 - **ДЗ 14**: Airflow — оркестрация ML пайплайна — `homework14/`, `dags/`
+- **ДЗ 15**: Финальный пайплайн и документация `homework15/`, `dags/full_pipeline.py`
 
 ## Как запустить
 
@@ -88,6 +89,8 @@ chemistry_hw1/
 ├── homework13/            # ДЗ13 (отчёт)
 ├── dags/                  # ДЗ14 (Airflow DAG)
 ├── homework14/            # ДЗ14 (отчёт)
+├── dags/full_pipeline.py  # ДЗ15 (продакшен-DAG)
+├── homework15/            # ДЗ15 (финальный отчёт)
 ├── dvc.yaml, dvc.lock     # DVC конфиг
 ├── params.yaml            # параметры пайплайна
 ├── metrics.json           # метрики тренировки
